@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>METACORE — Evolução Pessoal</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ AUTH SCREEN ══ -->
+<div class="auth-screen" id="authScreen">
+  <div class="auth-grid-bg"></div>
+  <div class="auth-container">
+    <div class="auth-logo">
+      <svg width="34" height="34" viewBox="0 0 28 28" fill="none">
+        <polygon points="14,2 26,8 26,20 14,26 2,20 2,8" fill="none" stroke="var(--accent)" stroke-width="2"/>
+        <polygon points="14,7 21,11 21,17 14,21 7,17 7,11" fill="var(--accent)" opacity="0.3"/>
+        <circle cx="14" cy="14" r="3" fill="var(--accent)"/>
+      </svg>
+      <span class="auth-logo-text">METACORE</span>
+    </div>
+    <div class="auth-logo-sub">Sistema de Evolução Pessoal</div>
+
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="AuthUI.switchTab('login')">Entrar</button>
+        <button class="auth-tab" id="tabRegister" onclick="AuthUI.switchTab('register')">Cadastrar</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div class="auth-form-panel active" id="panelLogin">
+        <div class="auth-field">
+          <label>Usuário / Email</label>
+          <input type="text" id="loginUser" placeholder="admin@123 ou seu usuário" autocomplete="username" />
+          <span class="auth-error" id="loginUserErr">Usuário não encontrado.</span>
+        </div>
+        <div class="auth-field">
+          <label>Senha</label>
+          <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password" />
+          <span class="auth-error" id="loginPassErr">Senha incorreta.</span>
+        </div>
+        <button class="auth-btn" onclick="AuthUI.login()">Entrar no METACORE</button>
+        <div class="auth-divider">acesso padrão</div>
+        <div class="auth-users-info">
+          👤 <strong>admin@123</strong> / senha: <strong>admin123</strong><br>
+          <span style="color:var(--text-3);font-size:0.72rem;">Ou cadastre seu próprio perfil na aba Cadastrar</span>
+        </div>
+      </div>
+
+      <!-- REGISTER -->
+      <div class="auth-form-panel" id="panelRegister">
+        <div class="auth-field">
+          <label>Seu Nome</label>
+          <input type="text" id="regName" placeholder="Como você quer ser chamado?" maxlength="30" />
+          <span class="auth-error" id="regNameErr">Nome é obrigatório.</span>
+        </div>
+        <div class="auth-field">
+          <label>Usuário</label>
+          <input type="text" id="regUser" placeholder="Escolha um nome de usuário" maxlength="30" autocomplete="username" />
+          <span class="auth-error" id="regUserErr">Usuário já existe ou inválido.</span>
+        </div>
+        <div class="auth-field">
+          <label>Senha</label>
+          <input type="password" id="regPass" placeholder="Mínimo 6 caracteres" autocomplete="new-password" />
+          <span class="auth-error" id="regPassErr">Senha muito curta (mín. 6 caracteres).</span>
+        </div>
+        <div class="auth-field">
+          <label>Confirmar Senha</label>
+          <input type="password" id="regPass2" placeholder="Repita a senha" autocomplete="new-password" />
+          <span class="auth-error" id="regPass2Err">As senhas não coincidem.</span>
+        </div>
+        <button class="auth-btn" onclick="AuthUI.register()">Criar Conta</button>
+        <div class="auth-hint">
+          Já tem conta? <span onclick="AuthUI.switchTab('login')">Entrar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ SIDEBAR ══ -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <polygon points="14,2 26,8 26,20 14,26 2,20 2,8" fill="none" stroke="var(--accent)" stroke-width="2"/>
+        <polygon points="14,7 21,11 21,17 14,21 7,17 7,11" fill="var(--accent)" opacity="0.3"/>
+        <circle cx="14" cy="14" r="3" fill="var(--accent)"/>
+      </svg>
+    </div>
+    <span class="logo-text">METACORE</span>
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Fechar menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <div class="user-mini">
+    <div class="user-avatar-mini" id="sidebarAvatar">?</div>
+    <div class="user-info-mini">
+      <span class="user-name-mini" id="sidebarName">Explorador</span>
+      <div class="xp-bar-mini">
+        <div class="xp-fill-mini" id="sidebarXpFill"></div>
+      </div>
+      <span class="level-text-mini" id="sidebarLevel">Nv. 1</span>
+    </div>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="#" class="nav-link active" data-page="dashboard">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Dashboard
+    </a></li>
+    <li><a href="#" class="nav-link" data-page="habits">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      Hábitos
+    </a></li>
+    <li><a href="#" class="nav-link" data-page="goals">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      Metas
+    </a></li>
+    <li><a href="#" class="nav-link" data-page="focus">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Foco
+    </a></li>
+    <li><a href="#" class="nav-link" data-page="stats">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Estatísticas
+    </a></li>
+    <li><a href="#" class="nav-link" data-page="achievements">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+      Conquistas
+    </a></li>
+    <li><a href="#" class="nav-link" data-page="ai">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a9 9 0 019 9c0 3.6-2.1 6.7-5.1 8.2L15 22H9l-.9-2.8A9 9 0 0112 2z"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M9 14s1 1.5 3 1.5 3-1.5 3-1.5"/></svg>
+      IA Assistente
+    </a></li>
+    <li><a href="#" class="nav-link" data-page="profile">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Perfil
+    </a></li>
+  </ul>
+
+  <div class="sidebar-footer">
+    <span>v1.0.0 — METACORE</span>
+  </div>
+  <div class="sidebar-logout" onclick="AuthUI.logout()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+    Sair da Conta
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════ OVERLAY ══ -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ═══════════════════════════════════════════════ MAIN ══ -->
+<main class="main-content" id="mainContent">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="topbar-center">
+      <span class="page-title" id="pageTitle">Dashboard</span>
+    </div>
+    <div class="topbar-right">
+      <div class="streak-badge" id="topStreak">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--fire)" stroke="none"><path d="M12 2c-5.33 4.55-8 8.48-8 11.8 0 4.98 3.8 8.2 8 8.2s8-3.22 8-8.2C20 10.48 17.33 6.55 12 2z"/></svg>
+        <span id="topStreakNum">0</span>
+      </div>
+      <div class="xp-chip" id="topXp">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--accent)"><polygon points="12 2 15 9 22 9 16 14 18 21 12 17 6 21 8 14 2 9 9 9"/></svg>
+        <span id="topXpNum">0 XP</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ════ PAGE: DASHBOARD ════ -->
+  <section class="page active" id="page-dashboard">
+    <div class="page-header">
+      <div>
+        <h1 class="page-heading">Olá, <span id="dashGreetName">Explorador</span> 👋</h1>
+        <p class="page-sub" id="dashDate"></p>
+      </div>
+      <div class="motivational-quote" id="quoteBox"></div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card" data-color="accent">
+        <div class="stat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+        <div class="stat-value" id="dashHabitsDone">0</div>
+        <div class="stat-label">Hábitos Hoje</div>
+      </div>
+      <div class="stat-card" data-color="green">
+        <div class="stat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+        <div class="stat-value" id="dashGoalsActive">0</div>
+        <div class="stat-label">Metas Ativas</div>
+      </div>
+      <div class="stat-card" data-color="fire">
+        <div class="stat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--fire)" stroke-width="2"><path d="M12 2c-5.33 4.55-8 8.48-8 11.8 0 4.98 3.8 8.2 8 8.2s8-3.22 8-8.2C20 10.48 17.33 6.55 12 2z"/></svg></div>
+        <div class="stat-value" id="dashStreak">0</div>
+        <div class="stat-label">Streak Máx.</div>
+      </div>
+      <div class="stat-card" data-color="purple">
+        <div class="stat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 9 22 9 16 14 18 21 12 17 6 21 8 14 2 9 9 9"/></svg></div>
+        <div class="stat-value" id="dashXp">0</div>
+        <div class="stat-label">XP Total</div>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-card habits-today-card">
+        <div class="card-header">
+          <h2>Hábitos de Hoje</h2>
+          <button class="btn-sm" onclick="App.navigate('habits')">Ver todos</button>
+        </div>
+        <ul class="habits-mini-list" id="dashHabitsList"></ul>
+      </div>
+
+      <div class="dash-card goals-preview-card">
+        <div class="card-header">
+          <h2>Metas em Progresso</h2>
+          <button class="btn-sm" onclick="App.navigate('goals')">Ver todas</button>
+        </div>
+        <div class="goals-mini-list" id="dashGoalsList"></div>
+      </div>
+
+      <div class="dash-card chart-card">
+        <div class="card-header"><h2>Produtividade Semanal</h2></div>
+        <canvas id="weekChart" height="140"></canvas>
+      </div>
+
+      <div class="dash-card level-card">
+        <div class="card-header"><h2>Evolução RPG</h2></div>
+        <div class="rpg-display">
+          <div class="rpg-level-circle" id="dashLevel">1</div>
+          <div class="rpg-info">
+            <div class="rpg-class" id="dashClass">Iniciante</div>
+            <div class="rpg-xp-bar">
+              <div class="rpg-xp-fill" id="dashXpFill"></div>
+            </div>
+            <div class="rpg-xp-text" id="dashXpText">0 / 100 XP</div>
+          </div>
+        </div>
+        <div class="recent-badges" id="dashBadges"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ PAGE: HABITS ════ -->
+  <section class="page" id="page-habits">
+    <div class="page-header">
+      <div>
+        <h1 class="page-heading">Meus Hábitos</h1>
+        <p class="page-sub">Construa consistência, um dia de cada vez.</p>
+      </div>
+      <button class="btn-primary" id="addHabitBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Novo Hábito
+      </button>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="health">Saúde</button>
+      <button class="filter-btn" data-filter="study">Estudo</button>
+      <button class="filter-btn" data-filter="fitness">Fitness</button>
+      <button class="filter-btn" data-filter="mind">Mente</button>
+      <button class="filter-btn" data-filter="work">Trabalho</button>
+      <button class="filter-btn" data-filter="other">Outros</button>
+    </div>
+
+    <div class="habits-grid" id="habitsGrid"></div>
+  </section>
+
+  <!-- ════ PAGE: GOALS ════ -->
+  <section class="page" id="page-goals">
+    <div class="page-header">
+      <div>
+        <h1 class="page-heading">Minhas Metas</h1>
+        <p class="page-sub">Defina direção. Meça evolução.</p>
+      </div>
+      <button class="btn-primary" id="addGoalBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Nova Meta
+      </button>
+    </div>
+
+    <div class="goals-tabs">
+      <button class="goal-tab active" data-term="all">Todas</button>
+      <button class="goal-tab" data-term="short">Curto Prazo</button>
+      <button class="goal-tab" data-term="mid">Médio Prazo</button>
+      <button class="goal-tab" data-term="long">Longo Prazo</button>
+    </div>
+
+    <div class="goals-grid" id="goalsGrid"></div>
+  </section>
+
+  <!-- ════ PAGE: FOCUS ════ -->
+  <section class="page" id="page-focus">
+    <div class="page-header">
+      <div>
+        <h1 class="page-heading">Central de Foco</h1>
+        <p class="page-sub">Entre no estado de fluxo.</p>
+      </div>
+    </div>
+
+    <div class="focus-layout">
+      <div class="focus-main">
+        <div class="timer-tabs">
+          <button class="timer-tab active" data-mode="pomodoro">Pomodoro</button>
+          <button class="timer-tab" data-mode="stopwatch">Cronômetro</button>
+          <button class="timer-tab" data-mode="countdown">Regressivo</button>
+        </div>
+
+        <div class="timer-display">
+          <svg class="timer-ring" viewBox="0 0 200 200">
+            <circle class="ring-bg" cx="100" cy="100" r="88" />
+            <circle class="ring-progress" id="timerRing" cx="100" cy="100" r="88" />
+          </svg>
+          <div class="timer-center">
+            <div class="timer-label" id="timerLabel">FOCO</div>
+            <div class="timer-time" id="timerDisplay">25:00</div>
+            <div class="timer-session" id="timerSession">Sessão 1</div>
+          </div>
+        </div>
+
+        <div class="timer-controls">
+          <button class="timer-btn secondary" id="timerReset">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+          </button>
+          <button class="timer-btn primary" id="timerStart">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </button>
+          <button class="timer-btn secondary" id="timerFullscreen">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+          </button>
+        </div>
+
+        <div class="pomodoro-settings" id="pomodoroSettings">
+          <label>Foco <input type="number" id="pomFocus" value="25" min="1" max="120"> min</label>
+          <label>Pausa <input type="number" id="pomBreak" value="5" min="1" max="60"> min</label>
+          <label>Longa Pausa <input type="number" id="pomLong" value="15" min="1" max="60"> min</label>
+        </div>
+        <div class="countdown-settings hidden" id="countdownSettings">
+          <label>Duração <input type="number" id="cdMinutes" value="10" min="1" max="999"> min</label>
+        </div>
+      </div>
+
+      <div class="focus-sidebar">
+        <div class="focus-card">
+          <h3>Sessões de Hoje</h3>
+          <div class="sessions-display" id="sessionsDisplay">
+            <div class="session-dots" id="sessionDots"></div>
+            <span id="sessionsCount">0 concluídas</span>
+          </div>
+        </div>
+
+        <div class="focus-card">
+          <h3>Sons Ambiente</h3>
+          <div class="sounds-grid">
+            <button class="sound-btn" data-sound="rain" title="Chuva">🌧️ Chuva</button>
+            <button class="sound-btn" data-sound="forest" title="Floresta">🌲 Floresta</button>
+            <button class="sound-btn" data-sound="cafe" title="Café">☕ Café</button>
+            <button class="sound-btn" data-sound="white" title="Ruído Branco">〰️ Branco</button>
+            <button class="sound-btn" data-sound="ocean" title="Oceano">🌊 Oceano</button>
+            <button class="sound-btn" data-sound="fire" title="Fogueira">🔥 Fogueira</button>
+          </div>
+        </div>
+
+        <div class="focus-card">
+          <h3>Estatísticas de Foco</h3>
+          <div class="focus-stats-list">
+            <div class="focus-stat-row"><span>Hoje</span><strong id="focusToday">0 min</strong></div>
+            <div class="focus-stat-row"><span>Esta semana</span><strong id="focusWeek">0 min</strong></div>
+            <div class="focus-stat-row"><span>Total de sessões</span><strong id="focusTotal">0</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ PAGE: STATS ════ -->
+  <section class="page" id="page-stats">
+    <div class="page-header">
+      <div>
+        <h1 class="page-heading">Estatísticas</h1>
+        <p class="page-sub">Dados são o espelho da sua evolução.</p>
+      </div>
+    </div>
+
+    <div class="stats-overview">
+      <div class="stat-overview-card">
+        <div class="stat-ov-icon">🔥</div>
+        <div class="stat-ov-val" id="statTotalHabits">0</div>
+        <div class="stat-ov-label">Hábitos Completados</div>
+      </div>
+      <div class="stat-overview-card">
+        <div class="stat-ov-icon">⏱️</div>
+        <div class="stat-ov-val" id="statFocusMin">0</div>
+        <div class="stat-ov-label">Min. Focados</div>
+      </div>
+      <div class="stat-overview-card">
+        <div class="stat-ov-icon">🎯</div>
+        <div class="stat-ov-val" id="statGoalsDone">0</div>
+        <div class="stat-ov-label">Metas Concluídas</div>
+      </div>
+      <div class="stat-overview-card">
+        <div class="stat-ov-icon">⚡</div>
+        <div class="stat-ov-val" id="statTotalXp">0</div>
+        <div class="stat-ov-label">XP Ganhos</div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-container">
+        <h3>Hábitos — Últimos 7 dias</h3>
+        <canvas id="statsHabitsChart" height="180"></canvas>
+      </div>
+      <div class="chart-container">
+        <h3>Tempo de Foco — Últimos 7 dias</h3>
+        <canvas id="statsFocusChart" height="180"></canvas>
+      </div>
+      <div class="chart-container wide">
+        <h3>Progresso Mensal de XP</h3>
+        <canvas id="statsXpChart" height="140"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ PAGE: ACHIEVEMENTS ════ -->
+  <section class="page" id="page-achievements">
+    <div class="page-header">
+      <div>
+        <h1 class="page-heading">Conquistas</h1>
+        <p class="page-sub">Cada badge é uma prova da sua jornada.</p>
+      </div>
+    </div>
+
+    <div class="achievements-grid" id="achievementsGrid"></div>
+  </section>
+
+  <!-- ════ PAGE: AI ════ -->
+  <section class="page" id="page-ai">
+    <div class="page-header">
+      <div>
+        <h1 class="page-heading">IA Assistente</h1>
+        <p class="page-sub">Seu coach de produtividade pessoal.</p>
+      </div>
+    </div>
+
+    <div class="ai-layout">
+      <div class="ai-chat-area">
+        <div class="chat-messages" id="chatMessages">
+          <div class="chat-msg assistant">
+            <div class="msg-avatar">🤖</div>
+            <div class="msg-bubble">
+              <p>Olá! Sou o <strong>CORE</strong>, seu assistente de produtividade pessoal.</p>
+              <p>Posso te ajudar com sugestões de hábitos, análise de metas, motivação personalizada e planejamento diário. O que você precisa hoje?</p>
+            </div>
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <div class="ai-api-notice" id="aiApiNotice">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Usando respostas inteligentes locais. Para IA real, adicione sua OpenAI API Key nas configurações.
+          </div>
+          <div class="chat-input-row">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Pergunte ao CORE..." />
+            <button class="chat-send" id="chatSend">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-suggestions-panel">
+        <h3>Sugestões Rápidas</h3>
+        <div class="quick-prompts" id="quickPrompts">
+          <button class="quick-btn">📋 Criar rotina matinal</button>
+          <button class="quick-btn">🚀 Sugerir hábitos para hoje</button>
+          <button class="quick-btn">💡 Dicas anti-procrastinação</button>
+          <button class="quick-btn">📊 Analisar meu progresso</button>
+          <button class="quick-btn">🎯 Definir metas SMART</button>
+          <button class="quick-btn">🧘 Técnicas de mindfulness</button>
+          <button class="quick-btn">⚡ Como aumentar energia</button>
+          <button class="quick-btn">📚 Sugerir livros de produtividade</button>
+        </div>
+
+        <div class="ai-api-config">
+          <h3>Configurar IA Real</h3>
+          <p>Conecte com OpenAI para respostas avançadas e personalizadas.</p>
+          <input type="password" id="openaiKey" placeholder="sk-..." class="api-key-input" />
+          <button class="btn-primary" id="saveApiKey">Salvar Chave</button>
+          <span class="api-status" id="apiStatus"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ PAGE: PROFILE ════ -->
+  <section class="page" id="page-profile">
+    <div class="page-header">
+      <div>
+        <h1 class="page-heading">Meu Perfil</h1>
+        <p class="page-sub">Sua jornada de evolução pessoal.</p>
+      </div>
+    </div>
+
+    <!-- NOME — card dedicado no topo -->
+    <div class="profile-name-card">
+      <div class="profile-name-card-inner">
+        <label class="profile-name-label">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Seu Nome
+        </label>
+        <div class="profile-name-row">
+          <input type="text" class="profile-name-field" id="profileNameInput" placeholder="Como você quer ser chamado?" maxlength="30" />
+          <button class="btn-primary" id="saveNameBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Salvar
+          </button>
+        </div>
+        <span class="profile-name-hint">Seu nome aparece no Dashboard e no Assistente IA.</span>
+      </div>
+    </div>
+
+    <div class="profile-layout">
+      <div class="profile-card-main">
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar" id="profileAvatar">?</div>
+          <button class="avatar-change-btn" id="changeAvatarBtn" title="Trocar avatar">✏️</button>
+        </div>
+        <div class="profile-display-name" id="profileDisplayName">Explorador</div>
+        <div class="profile-class-badge" id="profileClass">Iniciante</div>
+
+        <div class="profile-level-section">
+          <div class="big-level" id="profileLevel">1</div>
+          <div class="level-label">Nível Atual</div>
+          <div class="profile-xp-bar">
+            <div class="profile-xp-fill" id="profileXpFill"></div>
+          </div>
+          <div class="profile-xp-text" id="profileXpText">0 / 100 XP</div>
+        </div>
+      </div>
+
+      <div class="profile-stats-card">
+        <h3>Estatísticas Gerais</h3>
+        <div class="profile-stats-list" id="profileStatsList"></div>
+      </div>
+
+      <div class="profile-goals-card">
+        <h3>Metas Principais</h3>
+        <div class="profile-goals-list" id="profileGoalsList"></div>
+      </div>
+    </div>
+
+    <div class="emoji-picker hidden" id="emojiPicker">
+      <div class="emoji-grid" id="emojiGrid"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ════════════════════════════════════ MODALS ══ -->
+
+<!-- HABIT MODAL -->
+<div class="modal-overlay" id="habitModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="habitModalTitle">Novo Hábito</h2>
+      <button class="modal-close" data-close="habitModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <label>Nome do Hábito *
+        <input type="text" id="habitName" placeholder="Ex: Meditar 10 minutos" maxlength="60" />
+      </label>
+      <label>Descrição
+        <textarea id="habitDesc" placeholder="Por que este hábito é importante?" rows="2"></textarea>
+      </label>
+      <div class="form-row">
+        <label>Categoria
+          <select id="habitCategory">
+            <option value="health">Saúde</option>
+            <option value="study">Estudo</option>
+            <option value="fitness">Fitness</option>
+            <option value="mind">Mente</option>
+            <option value="work">Trabalho</option>
+            <option value="other">Outros</option>
+          </select>
+        </label>
+        <label>Frequência
+          <select id="habitFreq">
+            <option value="daily">Diário</option>
+            <option value="weekly">Semanal</option>
+          </select>
+        </label>
+      </div>
+      <label>Emoji / Ícone
+        <input type="text" id="habitEmoji" placeholder="🎯" maxlength="2" />
+      </label>
+      <label>Cor
+        <div class="color-picker-row" id="habitColorPicker"></div>
+      </label>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" data-close="habitModal">Cancelar</button>
+      <button class="btn-primary" id="saveHabitBtn">Salvar Hábito</button>
+    </div>
+  </div>
+</div>
+
+<!-- GOAL MODAL -->
+<div class="modal-overlay" id="goalModal">
+  <div class="modal modal-wide">
+    <div class="modal-header">
+      <h2 id="goalModalTitle">Nova Meta</h2>
+      <button class="modal-close" data-close="goalModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <label>Título da Meta *
+        <input type="text" id="goalTitle" placeholder="Ex: Ler 24 livros este ano" maxlength="80" />
+      </label>
+      <label>Descrição
+        <textarea id="goalDesc" placeholder="Descreva sua meta em detalhes..." rows="2"></textarea>
+      </label>
+      <div class="form-row">
+        <label>Prazo
+          <select id="goalTerm">
+            <option value="short">Curto (até 1 mês)</option>
+            <option value="mid">Médio (1–6 meses)</option>
+            <option value="long">Longo (6+ meses)</option>
+          </select>
+        </label>
+        <label>Prioridade
+          <select id="goalPriority">
+            <option value="high">Alta</option>
+            <option value="mid">Média</option>
+            <option value="low">Baixa</option>
+          </select>
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Data Limite
+          <input type="date" id="goalDeadline" />
+        </label>
+        <label>Progresso Inicial (%)
+          <input type="number" id="goalProgress" value="0" min="0" max="100" />
+        </label>
+      </div>
+      <label>Subtarefas (uma por linha)
+        <textarea id="goalSubtasks" placeholder="Pesquisar sobre o tema&#10;Criar plano de ação&#10;Executar primeira etapa" rows="4"></textarea>
+      </label>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" data-close="goalModal">Cancelar</button>
+      <button class="btn-primary" id="saveGoalBtn">Salvar Meta</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- FULLSCREEN FOCUS -->
+<div class="fullscreen-focus hidden" id="fullscreenFocus">
+  <button class="fs-close" id="fsClose">✕</button>
+  <div class="fs-content">
+    <div class="fs-label" id="fsLabel">FOCO</div>
+    <div class="fs-time" id="fsTime">25:00</div>
+    <div class="fs-session" id="fsSession">Sessão 1</div>
+    <div class="fs-controls">
+      <button class="fs-btn" id="fsToggle">⏸</button>
+    </div>
+    <div class="fs-quote" id="fsQuote"></div>
+  </div>
+</div>
+
+<!-- LEVEL UP CELEBRATION -->
+<div class="levelup-overlay hidden" id="levelupOverlay">
+  <div class="levelup-card">
+    <div class="levelup-stars">⭐⭐⭐</div>
+    <div class="levelup-title">LEVEL UP!</div>
+    <div class="levelup-level" id="levelupNum">2</div>
+    <div class="levelup-class" id="levelupClass">Aprendiz</div>
+    <button class="btn-primary" onclick="document.getElementById('levelupOverlay').classList.add('hidden')">Incrível!</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

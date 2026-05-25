@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentação - METACORE | Engenharia e Qualidade de Software</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      background: #f8f9fa;
+      color: #333;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      background: white;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    header {
+      background: linear-gradient(135deg, #00e5ff, #0099aa);
+      color: white;
+      padding: 40px 50px;
+      text-align: center;
+    }
+    h1 { margin: 0; font-size: 2.4rem; }
+    .subtitle { font-size: 1.1rem; opacity: 0.95; margin-top: 8px; }
+    .content {
+      padding: 50px;
+    }
+    h2 {
+      color: #00b8cc;
+      border-bottom: 3px solid #00e5ff;
+      padding-bottom: 10px;
+      margin-top: 40px;
+    }
+    h3 { color: #006677; margin-top: 30px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: left;
+    }
+    th {
+      background: #00e5ff;
+      color: white;
+    }
+    ul { padding-left: 25px; }
+    .integrantes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .integrante {
+      background: #f0f8ff;
+      padding: 12px;
+      border-radius: 8px;
+      border-left: 5px solid #00e5ff;
+    }
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #f1f1f1;
+      color: #555;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>METACORE</h1>
+      <p class="subtitle">Evolução Pessoal com Gamificação</p>
+      <p><strong>Documentação Técnica</strong> — Engenharia e Qualidade de Software</p>
+    </header>
+
+    <div class="content">
+
+      <h2>Integrantes</h2>
+      <div class="integrantes">
+        <div class="integrante">Enzo Vasconcelos</div>
+        <div class="integrante">Enzo Oliveira</div>
+        <div class="integrante">Enzo Faustino</div>
+        <div class="integrante">Gustavo La Salvia</div>
+        <div class="integrante">Gilberto Barreto</div>
+        <div class="integrante">Alexandre Domingos</div>
+        <div class="integrante">Nicolas Makiyama</div>
+      </div>
+
+      <p><strong>Data:</strong> Maio de 2026</p>
+      <p><strong>Link da Aplicação:</strong> <a href="https://cool-kataifi-c1b757.netlify.app" target="_blank">https://cool-kataifi-c1b757.netlify.app</a></p>
+
+      <h2>a) Introdução</h2>
+      <h3>Contextualização do problema</h3>
+      <p>No mundo atual, muitas pessoas enfrentam dificuldades com procrastinação, falta de consistência e desmotivação no desenvolvimento pessoal. O METACORE foi desenvolvido para resolver esse problema, transformando o autodesenvolvimento em uma experiência gamificada, envolvente e mensurável.</p>
+
+      <h3>Objetivos do sistema</h3>
+      <ul>
+        <li>Auxiliar na construção de hábitos consistentes</li>
+        <li>Permitir o acompanhamento de metas com progresso visual</li>
+        <li>Proporcionar sessões de foco (Pomodoro e timers)</li>
+        <li>Implementar sistema completo de gamificação (XP, níveis, conquistas)</li>
+        <li>Oferecer assistência inteligente via IA</li>
+      </ul>
+
+      <h3>Público-alvo</h3>
+      <p>Estudantes, profissionais e qualquer pessoa interessada em produtividade e crescimento pessoal.</p>
+
+      <h3>Escopo do projeto</h3>
+      <p>Sistema Web Single Page Application (SPA) completo, desenvolvido em frontend puro com persistência via LocalStorage.</p>
+
+      <h2>b) Levantamento de Requisitos</h2>
+      <h3>Requisitos Funcionais (RF)</h3>
+      <ol>
+        <li>RF01 — Sistema de autenticação (login e cadastro)</li>
+        <li>RF02 — CRUD completo de Hábitos com streak</li>
+        <li>RF03 — Marcar hábitos como concluídos com ganho de XP</li>
+        <li>RF04 — CRUD de Metas com subtarefas</li>
+        <li>RF05 — Timer Pomodoro, Cronômetro e Regressivo</li>
+        <li>RF06 — Sistema de gamificação (XP, níveis e classes)</li>
+        <li>RF07 — Sistema de Conquistas</li>
+        <li>RF08 — Dashboard dinâmico</li>
+        <li>RF09 — Assistente IA</li>
+        <li>RF10 — Gráficos de produtividade</li>
+      </ol>
+
+      <h3>Requisitos Não Funcionais (RNF)</h3>
+      <ul>
+        <li>Interface responsiva (mobile-first)</li>
+        <li>Alta usabilidade e design moderno</li>
+        <li>Tempo de resposta rápido</li>
+        <li>Persistência de dados via LocalStorage</li>
+        <li>Código modular e de fácil manutenção</li>
+      </ul>
+
+      <h2>c) Análise e Modelagem</h2>
+      <p><strong>Diagrama de Casos de Uso, Diagrama de Classes, Diagrama de Sequência e Arquitetura em Camadas</strong> foram elaborados durante o desenvolvimento.</p>
+
+      <h2>d) Escolha Metodológica</h2>
+      <p><strong>Metodologia Ágil (Scrum adaptado)</strong> — escolhida pela flexibilidade necessária em um projeto de protótipo.</p>
+
+      <h2>e) Implementação</h2>
+      <p><strong>Tecnologias:</strong> HTML5, CSS3, JavaScript (Vanilla), Canvas API, LocalStorage.</p>
+      <p><strong>Deploy:</strong> Netlify</p>
+
+      <h2>f) Testes e Qualidade</h2>
+      <p>Foram realizados testes funcionais, de usabilidade, responsividade e persistência de dados.</p>
+
+      <h2>g) Publicação e Deploy</h2>
+      <p><strong>Link da Aplicação:</strong> <a href="https://cool-kataifi-c1b757.netlify.app" target="_blank">https://cool-kataifi-c1b757.netlify.app</a></p>
+      <p><strong>Credenciais de teste:</strong> <strong>admin@123</strong> / <strong>admin123</strong></p>
+
+      <h2>h) Conclusão</h2>
+      <p>O projeto permitiu a aplicação prática dos conceitos de Engenharia de Software, com ênfase em gamificação, usabilidade e qualidade de código.</p>
+      <p><strong>Melhorias futuras:</strong> Backend, contas multiusuário, integração com calendário e exportação de relatórios.</p>
+
+    </div>
+
+    <footer>
+      Documentação do Projeto METACORE © 2026
+    </footer>
+  </div>
+</body>
+</html>
